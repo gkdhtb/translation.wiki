@@ -1,5 +1,5 @@
 # [번역] animation-timeline 
-- 원문: https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline
+원문: https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline
 
 **animation-timeline** CSS 속성은 CSS 애니메이션의 진행 상황을 제어하는 데 사용되는 타임라인을 지정합니다.
 
