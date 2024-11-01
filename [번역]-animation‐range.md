@@ -56,8 +56,83 @@ animation-range: entry 10% 90%;
 
 전체 타임라인 내 특정 명명된 타임라인 범위. 가능한 값은 다음과 같습니다:
 
-- `cover`
+- `cover`
 
    피사체 요소가 스크롤 포트의 뷰 진행 가시성 범위에 처음 들어가는 시작 지점(0% 진행률) 부터 완전히 벗어나는 지점(100% 진행률)까지, 명명된 뷰 진행 타임라인(자세한 내용은 [CSS scroll-driven animations](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations) 참조)의 전체 범위를 나타냅니다.
 
-- `cover`
+- `contain`
+
+   피사체 요소가 스크롤 포트의 뷰 진행 가시성 범위에 의해 완전히 포함되거나, 완전히 포함하는 명명된 뷰 진행 타임라인의 범위를 나타냅니다.
+
+   - 피사체 요소가 스크롤 포트보다 작은 경우, 이 범위는 피사체 요소가 스크롤 포트에 의해 처음 완전히 포함되는 지점(0% 진행률)부터 스크롤 포트에 의해 더이상 완전히 포함하지 않는 지점(100% 진행률)까지 입니다.
+   - 피사체 요소가 스크롤 포트보다 큰 경우, 이 범위는 피사체 요소가 스크롤 포트를 처음 완전히 덮는 지점(0% 진행률)부터 스트롤 포트를 더이상 완전히 덮지 않는 지점(100% 진행률)까지 입니다.
+
+- `entry`
+
+   피사체 요소가 스크롤 포트에 처음 들어가는 지점(0% 진행률)부터, 스크롤 포트에 완전히 들어간 지점(100%)까지 명명된 뷰 진행 타임라인의 범위를 나타냅니다.
+
+- `exit`
+
+   피사체 요소가 스크롤 포트에 처음 나가는 지점(0% 진행률)부터, 스크롤 포트에서 완전히 나간 지점(100%)까지 명명된 뷰 진행 타임라인의 범위를 나타냅니다.
+
+- `entry-crossing`
+
+   피사체 요소가 스크롤 포트의 시작 가장자리를 처음 교차하기 시작하는 지점(0% 진행률)부터, 스크롤 포트의 시작 가장자리를 완전히 교차하는 지점(100%)까지 명명된 뷰 진행 타임라인의 범위를 나타냅니다.
+
+- `exit-crossing`
+
+   피사체 요소가 스크롤 포트의 끝 가장자리를 처음 교차하기 시작하는 지점(0% 진행률)부터, 스크롤 포트의 끝 가장자리를 완전히 교차하는 지점(100%)까지 명명된 뷰 진행 타임라인의 범위를 나타냅니다.
+
+`<length-percentage>`를 포함하지 않는 `<timeline-range-name>`값의 경우, 백분율의 기본값은 `animation-range-start`값이면 0%, `animation-range-end`값이면 100% 입니다.
+
+> NOTE: 위 설명에서 이런 값들의 의미를 시각화하는 것은 매우 어렵습니다. 다행히, [View Timeline Ranges Visualizer](https://scroll-driven-animations.style/tools/view-timeline/ranges/)는 쉬운 시각적 형식으로 그 의미를 정확하게 보여줍니다.
+
+
+`<timeline-range-name><length-percentage>`
+지정된 이름을 가진 타임라인 범위를 통해 지정된 백분율 또는 거리와 동일한 조합 값으로, 해당 타임라인 범위의 시작부터 측정됩니다.
+
+> NOTE: 뷰 진행 가시성 범위로 알려진 스크롤 포트(자세한 내용은 [Scroll container](https://developer.mozilla.org/en-US/docs/Glossary/Scroll_container) 참조)는 명명된 뷰 진행 타임라인 애니메이션의 피사체 요소가 보이는 것으로 간주되는 영역입니다. 기본적으로, 이것은 스크롤 포트의 전체 범위지만, 이것은 `[view-timeline-inset](https://developer.mozilla.org/en-US/docs/Web/CSS/view-timeline-inset)`속성을 사용하여 조정될 수 있습니다.
+
+## 공식 정의
+<table>
+  <tr>
+    <td>초기 값</td>
+    <td>
+축약의 각 속성:
+<ul>
+<li>animation-range-start: normal</li>
+<li>animation-range-end: normal</li>
+</ul>
+</td>
+  </tr>
+  <tr>
+    <td>적용 대상</td>
+    <td>모든 요소</td>
+  </tr>
+  <tr>
+    <td>상속</td>
+    <td>X</td>
+  </tr>
+<tr>
+<td>백분율</td>
+<td>지정된 경우 지정된 이름을 가진 타임라인 범위, 그렇지 않으면 전체 타임라인</td>
+</tr>
+  <tr>
+    <td>계산 값</td>
+<td>축약의 각 속성:
+<ul>
+<li>animation-range-start: 각 항목이 'normal', 길이 백분율, 또는 타임라인 범위 이름과 길이 백분율일 수 있는 목록</li>
+<li>animation-range-end: 각 항목이 'normal', 길이 백분율, 또는 타임라인 범위 이름과 길이 백분율일 수 있는 목록</li>
+</ul>
+</td>
+  </tr>
+    <tr>
+    <td>애니메이션 유형</td>
+<td>축약의 각 속성:
+<ul>
+<li>animation-range-start: 애니메이션 불가</li>
+<li>animation-range-end: 애니메이션 불가</li>
+</ul>
+</td>
+  </tr>
+</table>
