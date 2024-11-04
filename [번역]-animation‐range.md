@@ -28,8 +28,8 @@ animation-range: 25% 50%;
 animation-range: entry exit; /* entry 0% exit 100% */
 animation-range: cover cover 200px; /* cover 0% cover 200px */
 animation-range: entry 10% exit; /* entry 10% exit 100% */
-animation-range: 10% exit 90%;
-animation-range: entry 10% 90%;
+animation-range: 10% exit 90%; /* <length-percentage> 10% exit 90% */
+animation-range: entry 10% 90%; /* entry 10% <length-percentage> 90% */
 
 ```
 
